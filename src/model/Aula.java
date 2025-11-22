@@ -1,3 +1,5 @@
+package model;
+
 public class Aula {
     private String nome;
     private String descricao;
@@ -15,6 +17,6 @@ public class Aula {
 
     @Override
     public String toString() {
-        return "Aula: " + nome + " (" + descricao + ")";
+        return "model.Aula: " + nome + " (" + descricao + ")";
     }
 }

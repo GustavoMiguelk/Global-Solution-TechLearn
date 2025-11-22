@@ -1,3 +1,5 @@
+package model;
+
 public class Conteudo {
     private String nome;
     private String descricao;

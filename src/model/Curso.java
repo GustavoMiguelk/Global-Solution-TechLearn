@@ -1,3 +1,5 @@
+package model;
+
 import java.util.ArrayList;
 
 public class Curso {
@@ -89,6 +91,6 @@ public class Curso {
 
     @Override
     public String toString() {
-        return "Curso: " + nome + " | Professor: " + professor.getNome();
+        return "model.Curso: " + nome + " | model.Professor: " + professor.getNome();
     }
 }

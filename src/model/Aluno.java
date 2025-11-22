@@ -1,16 +1,24 @@
-public class Professor {
+package model;
+
+import java.util.ArrayList;
+
+public class Aluno {
 
     private String nome;
     private String email;
     private String senha;
+    private ArrayList<Curso> cursosMatriculados;
 
-    public Professor(String nome, String email, String senha) {
+    public Aluno(String nome, String email, String senha) {
         setNome(nome);
         setEmail(email);
         setSenha(senha);
+        this.cursosMatriculados = new ArrayList<>();
     }
 
-    public Professor() { }
+    public Aluno() {
+        this.cursosMatriculados = new ArrayList<>();
+    }
 
     public String getNome() {
         return nome;
@@ -45,8 +53,18 @@ public class Professor {
         this.senha = senha;
     }
 
+    public ArrayList<Curso> getCursosMatriculados() {
+        return cursosMatriculados;
+    }
+
+    public void addCurso(Curso curso) {
+        if (curso != null) {
+            cursosMatriculados.add(curso);
+        }
+    }
+
     @Override
     public String toString() {
-        return "Professor: " + nome + " (" + email + ")";
+        return "model.Aluno: " + nome + " (" + email + ")";
     }
 }
