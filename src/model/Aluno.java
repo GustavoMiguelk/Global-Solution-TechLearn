@@ -65,6 +65,6 @@ public class Aluno {
 
     @Override
     public String toString() {
-        return "model.Aluno: " + nome + " (" + email + ")";
+        return "Aluno: " + nome + " (" + email + ")";
     }
 }

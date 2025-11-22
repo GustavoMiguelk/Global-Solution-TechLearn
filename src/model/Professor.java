@@ -49,6 +49,6 @@ public class Professor {
 
     @Override
     public String toString() {
-        return "model.Professor: " + nome + " (" + email + ")";
+        return "Professor: " + nome + " (" + email + ")";
     }
 }

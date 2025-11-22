@@ -17,6 +17,6 @@ public class Aula {
 
     @Override
     public String toString() {
-        return "model.Aula: " + nome + " (" + descricao + ")";
+        return "Aula: " + nome + " (" + descricao + ")";
     }
 }

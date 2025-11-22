@@ -3,6 +3,7 @@ package services;
 import model.*;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Scanner;
 
 public class CadastroService {
@@ -11,6 +12,7 @@ public class CadastroService {
     static ArrayList<Curso> cursos = new ArrayList<>();
     static ArrayList<Aluno> alunos = new ArrayList<>();
     static ArrayList<Professor> professores = new ArrayList<>();
+    static ArrayList<Certificado> certificados = new ArrayList<>();
 
     public static void criarProfessor() {
         System.out.println("Nome: ");
@@ -35,7 +37,12 @@ public class CadastroService {
 
                 professores.add(professor);
 
-                System.out.println("model.Professor cadastrado com sucesso!");
+                System.out.println("Professor cadastrado com sucesso!");
+                System.out.println(professor);
+
+                int codAcesso = professores.size() - 1;
+
+                System.out.println("Seu codigo de acesso é: " + codAcesso);
                 break;
             }
         }
@@ -57,7 +64,7 @@ public class CadastroService {
         Professor prof = professores.get(codigo);
 
         if (senha.equals(prof.getSenha())) {
-            System.out.println("Nome do model.Curso: ");
+            System.out.println("Nome do Curso: ");
             String nome = scan.nextLine();
 
             System.out.println("Descrição: ");
@@ -75,7 +82,8 @@ public class CadastroService {
 
             cursos.add(curso);
 
-            System.out.println("model.Curso cadastrado.");
+            System.out.println("Curso cadastrado.");
+            System.out.println(curso);
         } else {
             System.out.println("Senha incorreta!");
         }
@@ -104,7 +112,11 @@ public class CadastroService {
 
                 alunos.add(aluno);
 
-                System.out.println("model.Aluno cadastrado.");
+                System.out.println("Aluno cadastrado.");
+
+                int codAcesso = alunos.size() - 1;
+
+                System.out.println("Seu codigo de acesso é: " + codAcesso);
 
                 if (cursos.isEmpty()) {
                     System.out.println("Nenhum curso disponível para matrícula.");
@@ -124,10 +136,13 @@ public class CadastroService {
                     int idCurso = scan.nextInt();
                     scan.nextLine();
 
-                    Curso curso = cursos.get(idCurso);
-                    curso.addAluno(aluno);
+                    Curso cursoEscolhido = cursos.get(idCurso);
+                    cursoEscolhido.addAluno(aluno);
+                    aluno.addCurso(cursoEscolhido);
 
-                    System.out.println("model.Aluno matriculado no curso: " + curso.getNome());
+                    System.out.println("Matrícula realizada com sucesso!");
+                    System.out.println("Aluno: " + aluno.getNome());
+                    System.out.println("Curso: " + cursoEscolhido.getNome());
                     break;
                 } else {
                     return;
@@ -151,10 +166,12 @@ public class CadastroService {
         int codigo = scan.nextInt();
         scan.nextLine();
 
+        Aluno aluno = alunos.get(codigo);
+
         System.out.println("Insira sua senha: ");
         String senha = scan.nextLine();
 
-        if(senha.equals(alunos.get(codigo).getSenha())){
+        if(senha.equals(aluno.getSenha())){
             for(int index = 0; index < cursos.size(); index++){
                 System.out.println(index + " - " + cursos.get(index).getNome());
             }
@@ -163,7 +180,14 @@ public class CadastroService {
             int opcao = scan.nextInt();
             scan.nextLine();
 
-            System.out.println("model.Aluno matriculado no curso: " + cursos.get(opcao).getNome());
+            Curso cursoEscolhido = cursos.get(opcao);
+
+            cursoEscolhido.addAluno(aluno);
+            aluno.addCurso(cursoEscolhido);
+
+            System.out.println("Matrícula realizada com sucesso!");
+            System.out.println("Aluno: " + aluno.getNome());
+            System.out.println("Curso: " + cursoEscolhido.getNome());
         } else {
             System.out.println("Senha incorreta!");
         }
@@ -220,7 +244,8 @@ public class CadastroService {
             Conteudo conteudo = new Conteudo(nome, descricao, cursoEscolhido);
             cursoEscolhido.addConteudo(conteudo);
 
-            System.out.println("model.Conteudo cadastrado.");
+            System.out.println("Conteudo cadastrado.");
+            System.out.println(conteudo);
         } else {
             System.out.println("Senha incorreta!");
         }
@@ -235,6 +260,11 @@ public class CadastroService {
         System.out.println("Digite seu código de professor: ");
         int codigo = scan.nextInt();
         scan.nextLine();
+
+        if (codigo < 0 || codigo >= professores.size()) {
+            System.out.println("Professor não encontrado!");
+            return;
+        }
 
         System.out.println("Digite a senha: ");
         String senha = scan.nextLine();
@@ -281,14 +311,62 @@ public class CadastroService {
             System.out.println("Nome da aula: ");
             String nome = scan.nextLine();
 
-            System.out.println("Descrição da model.Aula");
+            System.out.println("Descrição da Aula");
             String descricao = scan.nextLine();
 
             Aula aula = new Aula(nome, descricao, conteudoEscolhido);
 
             conteudoEscolhido.add(aula);
 
-            System.out.println("model.Aula cadastrada.");
+            System.out.println("Aula cadastrada.");
+            System.out.println(aula);
         }
+    }
+
+    public static void gerarCertificado(){
+        if(alunos.isEmpty()){
+            System.out.println("Erro ao encontrar aluno.");
+            return;
+        }
+
+        System.out.println("Digite seu código de aluno: ");
+        int codigo = scan.nextInt();
+        scan.nextLine();
+
+        if(codigo < 0 || codigo >= alunos.size()){
+            System.out.println("Aluno não encontrado!");
+            return;
+        }
+
+        Aluno aluno = alunos.get(codigo);
+
+        System.out.println("Digite sua senha: ");
+        String senha = scan.nextLine();
+
+        if(!senha.equals(aluno.getSenha())){
+            System.out.println("Código ou senha incorretos.");
+            return;
+        }
+
+        System.out.println("Selecione o curso para gerar o certificado: ");
+
+        for(int index = 0; index < aluno.getCursosMatriculados().size(); index++){
+            System.out.println(index + " - " + aluno.getCursosMatriculados().get(index).getNome());
+        }
+
+        int idCurso = scan.nextInt();
+        scan.nextLine();
+
+        if(idCurso < 0 || idCurso > aluno.getCursosMatriculados().size()){
+            System.out.println("Curso inválido");
+            return;
+        }
+
+        Curso curso = aluno.getCursosMatriculados().get(idCurso);
+
+        Certificado certificado = new Certificado(aluno, curso, new Date());
+        certificados.add(certificado);
+
+        System.out.println(certificado);
     }
 }

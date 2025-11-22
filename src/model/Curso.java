@@ -91,6 +91,6 @@ public class Curso {
 
     @Override
     public String toString() {
-        return "model.Curso: " + nome + " | model.Professor: " + professor.getNome();
+        return "Curso: " + nome + " | Professor: " + professor.getNome();
     }
 }

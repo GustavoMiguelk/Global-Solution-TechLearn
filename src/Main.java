@@ -7,10 +7,11 @@ static Scanner scan = new Scanner(System.in);
 void main() {
     while(true){
         System.out.println("""
-                1 - Cadastrar model.Professor
-                2 - Cadastrar model.Curso
-                3 - Cadastrar model.Aluno
-                4 - Matricular model.Aluno
+                Bem Vindo(a) a Plataforma Tech Learn! Como deseja prosseguir?
+                1 - Cadastrar Professor
+                2 - Cadastrar Curso
+                3 - Cadastrar Aluno
+                4 - Matricular Aluno
                 5 - Cadastrar Conteúdo
                 6 - Cadastrar Aulas
                 7 - Gerar Certificado
@@ -27,6 +28,7 @@ void main() {
             case 4 -> matricularAluno();
             case 5 -> criarConteudo();
             case 6 -> criarAula();
+            case 7 -> gerarCertificado();
             case 0 -> System.exit(0);
             default -> System.out.println("Opção Inválida!");
         }
