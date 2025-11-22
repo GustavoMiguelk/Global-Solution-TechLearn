@@ -2,6 +2,8 @@ static Scanner scan = new Scanner(System.in);
 
 static ArrayList<Curso> cursos = new ArrayList<>();
 static ArrayList<Aluno> alunos = new ArrayList<>();
+static ArrayList<Aula> aulas = new ArrayList<>();
+static ArrayList<Conteudo> conteudos = new ArrayList<>();
 static ArrayList<Professor> professores = new ArrayList<>();
 static ArrayList<Certificado> certificados = new ArrayList<>();
 
@@ -14,7 +16,7 @@ void main() {
                 1 - Cadastrar Professor
                 2 - Cadastrar Curso
                 3 - Cadastrar Aluno
-                4 - Emitir Certificado
+                4 - Matricular Aluno
                 0 - Sair
                 """);
 
@@ -25,6 +27,8 @@ void main() {
             case 1 -> criarProfessor();
             case 2 -> criarCurso();
             case 3 -> criarAluno();
+            case 4 -> matricularAluno();
+            case 5 -> criarConteudo();
         }
     }
 
@@ -81,7 +85,11 @@ public static void criarCurso(){
         Curso curso = new Curso(nome, descricao, duracao, professores.get(codigo));
         cursos.add(curso);
 
+
+
         System.out.println("Curso cadastrado.");
+    } else {
+        System.out.println("Senha incorreta!");
     }
 }
 
@@ -123,7 +131,84 @@ public static void criarAluno(){
                 scan.nextLine();
 
                 System.out.println("Aluno matriculado no curso: " + cursos.get(idCurso).getNome());
+                break;
             }
         }
+    }
+}
+
+public static void matricularAluno(){
+    if(alunos.isEmpty()){
+        System.out.println("Erro ao encontrar aluno!");
+        return;
+    }
+
+    if(cursos.isEmpty()){
+        System.out.println("Erro ao encontrar curso!");
+        return;
+    }
+
+    System.out.println("Insira seu código de aluno: ");
+    int codigo = scan.nextInt();
+    scan.nextLine();
+
+    System.out.println("Insira sua senha: ");
+    String senha = scan.nextLine();
+
+    if(senha.equals(alunos.get(codigo).getSenha())){
+        for(int index = 0; index < cursos.size(); index++){
+            System.out.println(index + " - " + cursos.get(index).getNome());
+        }
+
+        System.out.println("Selecione o curso que deseja se inscrever: ");
+        int opcao = scan.nextInt();
+        scan.nextLine();
+
+        System.out.println("Aluno matriculado no curso: " + cursos.get(opcao).getNome());
+    } else {
+        System.out.println("Senha incorreta!");
+    }
+}
+
+public static void criarConteudo(){
+    if(cursos.isEmpty()){
+        System.out.println("Nenhum curso cadastrado");
+        return;
+    }
+
+    if(professores.isEmpty()){
+        System.out.println("Erro ao encontrar um professor!");
+        return;
+    }
+
+    System.out.println("Digite seu código de professor: ");
+    int codigo = scan.nextInt();
+    scan.nextLine();
+
+    System.out.println("Digite a senha: ");
+    String senha = scan.nextLine();
+
+    if(senha.equals(professores.get(codigo).getSenha())){
+        System.out.println("Nome do conteúdo: ");
+        String nome = scan.nextLine();
+
+        System.out.println("Descrição: ");
+        String descricao = scan.nextLine();
+
+        ArrayList<Curso> cursosProfessor = new ArrayList<>();
+
+        for (Curso curso : cursos) {
+            if(curso.getProfessor() == professores.get(codigo)){
+                cursosProfessor.add(curso);
+            }
+        }
+
+        if(cursosProfessor.isEmpty()){
+            System.out.printf("Cadastre um curso para prosseguir!");
+            return;
+        }
+
+
+
     }
 }
