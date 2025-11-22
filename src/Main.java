@@ -15,6 +15,7 @@ void main() {
                 4 - Matricular Aluno
                 5 - Cadastrar Conteúdo
                 6 - Cadastrar Aulas
+                7 - Gerar Certificado
                 0 - Sair
                 """);
 
@@ -28,14 +29,13 @@ void main() {
             case 4 -> matricularAluno();
             case 5 -> criarConteudo();
             case 6 -> criarAula();
-            case 7 -> gerarCertificado();
             case 0 -> System.exit(0);
             default -> System.out.println("Opção Inválida!");
         }
     }
 }
 
-public static void criarProfessor(){
+public static void criarProfessor() {
     System.out.println("Nome: ");
     String nome = scan.nextLine();
 
@@ -45,21 +45,27 @@ public static void criarProfessor(){
     System.out.println("Senha: ");
     String senha = scan.nextLine();
 
-    while(true){
+    while (true) {
         System.out.println("Confirme sua senha:");
         String confirmarSenha = scan.nextLine();
 
-        if(senha.equals(confirmarSenha)){
-            Professor professor = new Professor(nome, email, senha);
+        if (senha.equals(confirmarSenha)) {
+
+            Professor professor = new Professor();
+            professor.setNome(nome);
+            professor.setEmail(email);
+            professor.setSenha(senha);
+
             professores.add(professor);
+
             System.out.println("Professor cadastrado com sucesso!");
             break;
         }
     }
 }
 
-public static void criarCurso(){
-    if(professores.isEmpty()){
+public static void criarCurso() {
+    if (professores.isEmpty()) {
         System.out.println("Cadastre um professor antes!");
         return;
     }
@@ -71,21 +77,26 @@ public static void criarCurso(){
     System.out.println("Insira sua senha: ");
     String senha = scan.nextLine();
 
-    if(senha.equals(professores.get(codigo).getSenha())){
+    Professor prof = professores.get(codigo);
+
+    if (senha.equals(prof.getSenha())) {
         System.out.println("Nome do Curso: ");
         String nome = scan.nextLine();
 
         System.out.println("Descrição: ");
         String descricao = scan.nextLine();
 
-        System.out.println("Duração(em horas): ");
+        System.out.println("Duração (em horas): ");
         int duracao = scan.nextInt();
         scan.nextLine();
 
-        Curso curso = new Curso(nome, descricao, duracao, professores.get(codigo));
+        Curso curso = new Curso();
+        curso.setNome(nome);
+        curso.setDescricao(descricao);
+        curso.setDuracao(duracao);
+        curso.setProfessor(prof);
+
         cursos.add(curso);
-
-
 
         System.out.println("Curso cadastrado.");
     } else {
@@ -292,8 +303,3 @@ public static void criarAula(){
         System.out.println("Aula cadastrada.");
     }
 }
-
-public static void gerarCertificado(){
-
-}
-
