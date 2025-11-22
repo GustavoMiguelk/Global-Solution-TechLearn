@@ -17,4 +17,7 @@ public class Conteudo {
     public String toString() {
         return nome + " - " + descricao;
     }
+
+    public void add(Aula aula) {
+    }
 }
