@@ -58,6 +58,11 @@ public class CadastroService {
         int codigo = scan.nextInt();
         scan.nextLine();
 
+        if(codigo < 0 || codigo > professores.size()) {
+            System.out.println("Código inválido!");
+            return;
+        }
+
         System.out.println("Insira sua senha: ");
         String senha = scan.nextLine();
 
@@ -70,7 +75,7 @@ public class CadastroService {
             System.out.println("Descrição: ");
             String descricao = scan.nextLine();
 
-            System.out.println("Duração (em horas): ");
+            System.out.println("Horas de Curso(Insira um valor Inteiro): ");
             int duracao = scan.nextInt();
             scan.nextLine();
 
